@@ -68,7 +68,7 @@ function App() {
     return (
       <main>
         <div className="card">
-          <h2>ExamTrick Lab</h2>
+          <h2><a href="https://examtrick-lab.pages.dev/test-series/">ExamTrick Lab</a></h2>
           {err || "Checking your account…"}
         </div>
       </main>
@@ -88,12 +88,12 @@ function App() {
     <>
       <header>
         <div className="containerBar">
-          <div className="line text-xl tracking-tight font-bold">
+          <a href="https://examtrick-lab.pages.dev/test-series/" aria-label="Return to ExamTrick Lab study tests" className="line text-xl tracking-tight font-bold">
             <span className="brand">
               <Layers3 />
             </span>
             ExamTrick Lab
-          </div>
+          </a>
           {!r && (
             <nav>
               {tabs.map((t) => (
