@@ -11,8 +11,8 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "examtrick",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_name": "examtrick-db",
+      "database_id": "86ac35fa-de1e-426b-8a19-3caef4132e2f",
     },
   ],
   "triggers": { "crons": ["* * * * *"] },

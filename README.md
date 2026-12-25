@@ -13,34 +13,18 @@ Open http://127.0.0.1:8787 in desktop Chrome or Edge. Switch to **Demo admin**, 
 
 The demo uses practice.sqlite and simulated roles. Keep it on loopback. Never expose local.js or use it as a production server. Restart after source changes. Run npm.cmd run check for API tests, a production build and a simulated UI flow. The simulation stubs fullscreen and Grok.
 
-## 2. Prepare GitHub
+## 2. Existing repository and database
 
-Create an empty repository. From the extracted project folder run these commands after replacing YOUR-USER and YOUR-REPO. Use a private repo while setting up. Commit the source directly at the repository root.
+Use the main branch of user0001100/Testseries. The Worker binding DB points to the existing examtrick-db database. Keep the study site's TUTOR_DB binding unchanged. Both apps will have access to the same database. The exam migration creates papers, attempts and two indexes without modifying tutor tables. Keep secrets out of Git and VITE_ variables.
 
-    git init
-    git add .
-    git status
-    git commit -m "Add SSC test platform"
-    git branch -M main
-    git remote add origin https://github.com/YOUR-USER/YOUR-REPO.git
+## 3. Set up the exam tables and Worker
 
-Check that no .env, .dev.vars, database, key, node_modules or .wrangler directory is staged. The included .gitignore handles these. Never put secrets in VITE_ variables or repository files.
-
-## 3. Create the Worker and database
-
-Run from the same folder. Use npm and npx without the .cmd suffix on Mac or Linux.
+For a dashboard deployment, run migrations/0001.sql in the examtrick-db D1 console before deploying the Worker. Then connect this repository in Workers Builds using the settings in section 5. Use the Worker name examtrick-ssc. For a CLI deployment instead, run these commands from the repository root.
 
     npx.cmd wrangler login
-    npx.cmd wrangler d1 create examtrick
-
-Copy the returned database UUID into wrangler.jsonc in place of the all-zero database_id. Keep the binding DB. If you change the Worker name, use that same name in Cloudflare Builds. Then run
-
-    npx.cmd wrangler d1 migrations apply examtrick --remote
     npm.cmd run check
+    npx.cmd wrangler d1 migrations apply examtrick-db --remote
     npx.cmd wrangler deploy
-    git add wrangler.jsonc
-    git commit -m "Bind D1 database"
-    git push -u origin main
 
 The API denies access until authentication is configured. Do not upload just dist to Pages. The Worker runs Express, checks permissions and closes expired attempts via a minute cron.
 
